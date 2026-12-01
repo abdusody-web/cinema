@@ -1,0 +1,90 @@
+/* إعدادات عامة */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: #f4f7fb;
+    color: #24344d;
+    line-height: 1.7;
+}
+
+a { color: #2e4a6b; }
+
+/* الشريط العلوي */
+.topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    padding: 10px 20px; background: #2e4a6b; color: #fff; font-size: 14px;
+}
+.top-btn {
+    padding: 6px 12px; border: 1px solid #fff; border-radius: 6px;
+    background: transparent; color: #fff; cursor: pointer; font-family: inherit; font-size: 14px;
+}
+.top-btn:hover { background: #fff; color: #2e4a6b; }
+
+/* الهيدر */
+header { text-align: center; padding: 35px 20px; background: #fff; border-bottom: 1px solid #dbe3ee; }
+header h1 { color: #2e4a6b; font-size: 32px; }
+header p { color: #6b7c93; }
+
+/* المحتوى */
+main { max-width: 1000px; margin: auto; padding: 30px 20px; }
+h2 { margin-bottom: 20px; border-right: 4px solid #4a6fa5; padding-right: 10px; color: #2e4a6b; }
+
+/* كروت الأفلام */
+.movies { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card { background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; overflow: hidden; }
+.poster { height: 230px; }
+.poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.info { padding: 15px; }
+.info h3 { font-size: 16px; }
+.info p { color: #5a6b82; font-size: 14px; }
+.price { color: #2e4a6b; font-weight: bold; margin: 5px 0 10px; }
+.book-btn {
+    width: 100%; padding: 9px; border: none; border-radius: 6px;
+    background: #2e4a6b; color: #fff; font-weight: bold; cursor: pointer;
+}
+
+/* فورم الحجز */
+#booking { margin-top: 45px; background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; padding: 25px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.auth-form { max-width: 500px; grid-template-columns: 1fr; }
+label { display: flex; flex-direction: column; gap: 5px; }
+input, select {
+    padding: 9px; border: 1px solid #c9d5e5; border-radius: 6px;
+    background: #fff; color: #24344d; font-family: inherit;
+}
+.error { grid-column: 1 / -1; color: #c0392b; }
+form button {
+    grid-column: 1 / -1; padding: 11px; border: none; border-radius: 6px;
+    background: #2e4a6b; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer;
+}
+
+footer { text-align: center; padding: 20px; color: #6b7c93; border-top: 1px solid #dbe3ee; }
+
+/* صفحة التأكيد */
+.confirm-page { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+.confirm { max-width: 500px; width: 100%; text-align: center; }
+.confirm h1 { color: #2e4a6b; margin-bottom: 20px; }
+.success { color: #2e7d32 !important; }
+.ticket { background: #fff; border: 1px dashed #2e4a6b; border-radius: 12px; padding: 20px; text-align: right; }
+.ticket strong { color: #2e4a6b; }
+.mail-status { margin: 20px 0; color: #5a6b82; }
+.btn {
+    display: inline-block; padding: 10px 25px; background: #2e4a6b;
+    color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;
+}
+
+/* لوحة التحكم */
+.admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.admin-table th, .admin-table td { border: 1px solid #dbe3ee; padding: 8px; text-align: center; }
+.admin-table th { background: #eef3f9; }
+.admin-table form { display: flex; gap: 5px; justify-content: center; }
+.admin-table input[type="number"] { width: 70px; }
+.admin-table button { padding: 6px 10px; font-size: 14px; }
+.delete {
+    display: inline-block; padding: 6px 10px; border-radius: 6px;
+    background: #d9534f; color: #fff; text-decoration: none;
+}
+
+/* الموبايل */
+@media (max-width: 600px) { form { grid-template-columns: 1fr; } }
