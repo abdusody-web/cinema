@@ -1,0 +1,4 @@
+# الملفين دول معظم محتواهم HTML (بيحتوا على كود PHP بسيط فوق أو في النص)
+# فبنقول لجيت هاب يحسبهم HTML مش PHP
+index.php  linguist-language=HTML
+admin.php  linguist-language=HTML
