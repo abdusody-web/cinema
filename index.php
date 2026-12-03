@@ -2,6 +2,10 @@
 session_start();
 require 'db.php';
 $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
+
+// الفيديو التعريفي يظهر أول مرة بس في نفس الجلسة
+$showIntro = empty($_SESSION['intro_seen']);
+$_SESSION['intro_seen'] = true;
 ?>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -13,12 +17,14 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
 </head>
 <body>
 
-<!-- فيديو تعريفي عن السينما بيظهر أول ما الموقع يفتح، وتقدر تتخطاه -->
+<?php if ($showIntro): ?>
+<!-- فيديو تعريفي عن السينما بيظهر أول مرة بس، وتقدر تتخطاه -->
 <div id="intro">
     <iframe src="https://www.youtube.com/embed/AW60LEJOkiY?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=AW60LEJOkiY&playsinline=1&modestbranding=1&disablekb=1"
             allow="autoplay; encrypted-media" allowfullscreen></iframe>
     <button type="button" id="skipIntro">تخطي ←</button>
 </div>
+<?php endif; ?>
 
 <div class="topbar">
     <div>
