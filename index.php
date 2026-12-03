@@ -15,7 +15,7 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
 
 <!-- فيديو تعريفي عن السينما بيظهر أول ما الموقع يفتح، وتقدر تتخطاه -->
 <div id="intro">
-    <iframe src="https://www.youtube.com/embed/lfSapjh6seo?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=lfSapjh6seo&playsinline=1&modestbranding=1&disablekb=1"
+    <iframe src="https://www.youtube.com/embed/AW60LEJOkiY?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=AW60LEJOkiY&playsinline=1&modestbranding=1&disablekb=1"
             allow="autoplay; encrypted-media" allowfullscreen></iframe>
     <button type="button" id="skipIntro">تخطي ←</button>
 </div>

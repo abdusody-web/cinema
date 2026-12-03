@@ -126,7 +126,7 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
         <?php if ($edit): ?>
             <input type="hidden" name="edit_id" value="<?= $edit['id'] ?>">
         <?php endif; ?>
-        <label>العنوان
+        <label>اسم الفيلم
             <input type="text" name="title" value="<?= htmlspecialchars($e['title']) ?>" required>
         </label>
         <label>النوع
