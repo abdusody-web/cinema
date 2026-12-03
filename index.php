@@ -12,6 +12,14 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- فيديو تعريفي عن السينما بيظهر أول ما الموقع يفتح، وتقدر تتخطاه -->
+<div id="intro">
+    <iframe src="https://www.youtube.com/embed/lfSapjh6seo?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=lfSapjh6seo&playsinline=1&modestbranding=1&disablekb=1"
+            allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <button type="button" id="skipIntro">تخطي ←</button>
+</div>
+
 <div class="topbar">
     <div>
         <?php if (!empty($_SESSION['user_id'])): ?>
@@ -37,11 +45,15 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
     <div class="movies">
         <?php foreach ($movies as $movie): ?>
         <div class="card">
-            <div class="poster" style="background: linear-gradient(145deg, <?= $movie['color1'] ?>, <?= $movie['color2'] ?>)">
-                <img src="images/<?= $movie['poster'] ?>" alt="<?= htmlspecialchars($movie['title']) ?>">
-            </div>
+            <a class="poster" href="movie.php?id=<?= $movie['id'] ?>" style="background: linear-gradient(145deg, <?= $movie['color1'] ?>, <?= $movie['color2'] ?>)">
+                <?php if ($movie['poster']): ?>
+                    <img src="images/<?= htmlspecialchars($movie['poster']) ?>" alt="<?= htmlspecialchars($movie['title']) ?>">
+                <?php else: ?>
+                    <span class="poster-title"><?= htmlspecialchars($movie['title']) ?></span>
+                <?php endif; ?>
+            </a>
             <div class="info">
-                <h3><?= htmlspecialchars($movie['title']) ?></h3>
+                <h3><a href="movie.php?id=<?= $movie['id'] ?>"><?= htmlspecialchars($movie['title']) ?></a></h3>
                 <p><?= $movie['genre'] ?> · <?= $movie['showtime'] ?> · مدة العرض <?= $movie['duration'] ?> أيام</p>
                 <p class="price"><?= $movie['price'] ?> جنيه</p>
                 <button type="button" class="book-btn" data-id="<?= $movie['id'] ?>">احجز الآن</button>
@@ -56,7 +68,7 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
             <label>الفيلم
                 <select name="movie_id" id="movieSelect">
                     <?php foreach ($movies as $movie): ?>
-                    <option value="<?= $movie['id'] ?>" data-days="<?= $movie['duration'] ?>"><?= htmlspecialchars($movie['title']) ?></option>
+                    <option value="<?= $movie['id'] ?>" data-days="<?= $movie['duration'] ?>" <?= (isset($_GET['movie']) && $_GET['movie'] == $movie['id']) ? 'selected' : '' ?>><?= htmlspecialchars($movie['title']) ?></option>
                     <?php endforeach; ?>
                 </select>
             </label>
