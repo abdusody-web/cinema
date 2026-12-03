@@ -1,13 +1,3 @@
-// زرار تخطي الفيديو التعريفي
-var skipIntro = document.getElementById('skipIntro');
-if (skipIntro) {
-    document.body.style.overflow = 'hidden'; // نمنع الصفحة إنها تتزحلق والفيديو شغال
-    skipIntro.onclick = function () {
-        document.getElementById('intro').remove();
-        document.body.style.overflow = '';
-    };
-}
-
 // أزرار الشريط العلوي
 document.querySelectorAll('.top-btn').forEach(function (btn) {
     btn.onclick = function () {

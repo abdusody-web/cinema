@@ -2,10 +2,6 @@
 session_start();
 require 'db.php';
 $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
-
-// الفيديو التعريفي يظهر أول مرة بس في نفس الجلسة
-$showIntro = empty($_SESSION['intro_seen']);
-$_SESSION['intro_seen'] = true;
 ?>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -17,14 +13,25 @@ $_SESSION['intro_seen'] = true;
 </head>
 <body>
 
-<?php if ($showIntro): ?>
-<!-- فيديو تعريفي عن السينما بيظهر أول مرة بس، وتقدر تتخطاه -->
-<div id="intro">
-    <iframe src="https://www.youtube.com/embed/AW60LEJOkiY?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=AW60LEJOkiY&playsinline=1&modestbranding=1&disablekb=1"
+<!-- فيديو تعريفي عن السينما بيظهر أول دخول بس، وتقدر تتخطاه -->
+<div id="intro" style="display: none">
+    <iframe id="introFrame" data-src="https://www.youtube.com/embed/AW60LEJOkiY?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=AW60LEJOkiY&playsinline=1&modestbranding=1&disablekb=1"
             allow="autoplay; encrypted-media" allowfullscreen></iframe>
     <button type="button" id="skipIntro">تخطي ←</button>
 </div>
-<?php endif; ?>
+<script>
+// الفيديو يظهر أول دخول بس (مش ريفرش ولا رجوع من صفحة جوه الموقع)
+if (!sessionStorage.getItem('introSeen')) {
+    sessionStorage.setItem('introSeen', '1');
+    document.getElementById('intro').style.display = 'block';
+    document.getElementById('introFrame').src = document.getElementById('introFrame').dataset.src;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('skipIntro').onclick = function () {
+        document.getElementById('intro').remove();
+        document.body.style.overflow = '';
+    };
+}
+</script>
 
 <div class="topbar">
     <div>
