@@ -8,7 +8,7 @@ $movies = $pdo->query('SELECT * FROM movies ORDER BY id')->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سينما كلية علوم</title>
+    <title>Cinaura</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -50,8 +50,8 @@ if (!sessionStorage.getItem('introSeen')) {
     <?php endif; ?>
 </div>
 <header>
-    <h1>🎬 سينما كلية علوم</h1>
-    <p>احجز تذكرتك أونلاين ويوصلك التأكيد على جيميلك</p>
+    <h1>🎬 Cinaura</h1>
+    
 </header>
 <main>
     <h2>الأفلام المعروضة الآن</h2>
