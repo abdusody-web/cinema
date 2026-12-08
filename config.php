@@ -1,11 +1,11 @@
 <?php
 // ===== إعدادات الإيميل =====
 // اكتب الإيميل هنا
-$gmail = '';
+$gmail = 'abdusode6@gmail.com';
 
 // اكتب App Password هنا (مش باسورد الجيميل العادي)
 // من إعدادات جوجل: الأمان -> التحقق بخطوتين -> كلمات مرور التطبيقات
-$appPassword = '';
+$appPassword = 'juqkvcjzgajsrudj';
 
 // ===== بيانات الأدمن =====
 $adminUser = 'admin';
